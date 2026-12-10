@@ -5,7 +5,7 @@ description: Use when integrating the OracleX offerwall SDK (oraclex_dart) into 
 
 # OracleX Flutter SDK (`oraclex_dart`) integration
 
-Full guide: https://github.com/thezooom-kr/OracleXFlutterPackage-public/blob/main/docs/publisher-integration-guide.md
+Full guide: https://github.com/thezooom-kr/OracleXFlutterPackage-public/blob/main/README.md
 
 ## Rules
 
