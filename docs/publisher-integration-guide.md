@@ -450,3 +450,18 @@ FilledButton(
   child: const Text('오퍼월 열기'),
 )
 ```
+
+## 14. AI 코딩 도구용 skill
+
+Claude Code·Codex 같은 AI 코딩 도구로 연동한다면, SDK 에 들어 있는 연동 규칙 skill(`skills/oraclex-dart-integration`)을 앱 프로젝트에 설치해 둔다. AI 도구가 리스너 등록 순서, `reset()` 재초기화, `env`·`channelUuid` 짝 같은 규칙을 지키며 코드를 쓴다.
+
+Dart 3.10 이상이 필요하다. Flutter 앱의 dev 의존성으로 넣으면 SDK 가 고정한 패키지 버전과 충돌할 수 있으므로 전역으로 설치해 실행한다.
+
+```bash
+dart pub global activate skills
+# 앱 프로젝트 루트에서 (flutter pub get 이 끝난 뒤)
+dart pub global run skills get -p oraclex_dart --agent claude   # Claude Code → .claude/skills/
+dart pub global run skills get -p oraclex_dart --agent codex    # Codex 등 → .agents/skills/
+```
+
+SDK 버전을 올린 뒤에는 같은 명령을 다시 실행해 skill 을 갱신한다.

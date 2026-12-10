@@ -29,6 +29,8 @@ dependencies:
 flutter pub get
 ```
 
+AI 코딩 도구(Claude Code·Codex 등)를 쓴다면 SDK 에 들어 있는 연동 규칙 skill 을 설치할 수 있습니다. → [연동 가이드 14장](docs/publisher-integration-guide.md#14-ai-코딩-도구용-skill)
+
 ## 2. 빠른 시작
 
 ```dart
