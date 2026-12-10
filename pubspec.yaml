@@ -1,0 +1,37 @@
+name: oraclex_dart
+version: 1.9.0
+description: OracleX Offerwall SDK for Flutter.
+homepage: https://github.com/thezooom-kr/OracleXFlutterPackage-public
+repository: https://github.com/thezooom-kr/OracleXFlutterPackage-public
+issue_tracker: https://github.com/thezooom-kr/OracleXFlutterPackage-public/issues
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+  flutter: '>=3.32.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.13.1
+  # 쓰는 필드(iOS systemVersion·utsname.machine, Android version.release·model)가
+  # 11~13 에서 같음. 12·13 의 깨지는 변경은 툴체인 최소 버전뿐이라 매체사 앱이 고르게 둠
+  device_info_plus: '>=11.5.0 <14.0.0'
+  # 광고 ID: Android 는 이 패키지 플러그인(OraclexDartPlugin.kt), iOS 는 ATT 승인 시 IDFA.
+  # advertising_id 는 iOS 가 CocoaPods 전용(Package.swift 없음)이라 SwiftPM 앱에 못 넣어 뺌.
+  # app_tracking_transparency 는 CocoaPods·SwiftPM 둘 다 지원
+  app_tracking_transparency: ^2.0.6
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.thezooom.oraclex_dart
+        pluginClass: OraclexDartPlugin
+      # iOS 는 별도 native plugin 없이 url_launcher.launchUrl 로 isAppInstalled 처리.
+      # 네이티브 iOS SDK 와 같이 scheme:// open 성공 여부를 기준으로 판정한다.

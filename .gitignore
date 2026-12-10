@@ -1,0 +1,22 @@
+# Forge Studio teams (worktree / config / inbox)
+.claude/
+
+# Serena cache
+.serena/
+
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
+example/pubspec.lock
+*.iml
+.idea/
+.DS_Store
+
+# Coverage
+coverage/

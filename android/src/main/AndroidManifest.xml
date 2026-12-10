@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+        isAppInstalled 로 확인할 패키지는 매체사 앱 manifest 의 <queries> 에 선언해야 한다.
+        선언하지 않은 패키지는 Android 11+ 에서 설치되어 있어도 false 가 된다.
+    -->
+</manifest>
