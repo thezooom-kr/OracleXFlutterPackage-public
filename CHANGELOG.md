@@ -2,7 +2,7 @@
 
 ## [1.9.0] - 2026-12-10
 
-매체사 코드 변경 없이 올릴 수 있다. 공개 API 와 웹에서 쓰는 `window.OracleXBridge` 함수는 같다. Flutter 3.41.7 에서 검증했다.
+매체사 앱 코드는 바꾸지 않아도 된다. 공개 API 와 웹에서 쓰는 `window.OracleXBridge` 함수는 같다. 다만 최소 Flutter·Dart 버전과 저장소 주소가 바뀌었다(아래 "올릴 때 확인"). Flutter 3.32.0·3.41.7 에서 검증했다.
 
 ### Added
 - AI 코딩 도구(Claude Code·Codex 등)용 연동 규칙 skill 을 추가했다(`skills/oraclex-dart-integration`). 설치 방법은 README 13장.
@@ -22,6 +22,11 @@
 - iOS 에서 `initialize` 뒤에 ATT 를 승인해도 광고 ID 가 0 으로 남던 문제를 고쳤다. 저장된 값이 0 이면 오퍼월을 열 때 IDFA 를 다시 읽으므로, 앱을 다시 시작하지 않아도 다음 오퍼월 열기부터 실제 IDFA 가 전송된다.
 - 오류 리포트의 기기 정보(OS 버전·모델)가 `unknown` 으로 전송되던 문제를 고쳤다.
 - Android 11 이상에서 외부 `https://` 링크가 열리지 않고 4001 이 나던 문제를 고쳤다. 매체 앱 manifest 에 https `<queries>` 를 넣지 않아도 열린다.
+
+### 올릴 때 확인
+- 최소 요구 버전을 올렸다. Flutter `3.22` → `3.32`, Dart `3.4` → `3.8`. 이보다 낮은 Flutter 를 쓰는 앱은 `flutter pub get` 이 실패한다.
+- 저장소 주소가 바뀌었다. `pubspec.yaml` 의 `url` 을 `https://github.com/thezooom-kr/OracleXFlutterPackage-public.git` 로 바꾼다. 공개 저장소라 접근 권한이 필요 없다.
+- Android 네이티브 코드가 바뀌었다. 코드 푸시(Shorebird 등)가 아니라 스토어 빌드로 배포한다.
 
 ## [1.8.0] - 2026-11-16
 
