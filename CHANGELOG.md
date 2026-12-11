@@ -5,7 +5,7 @@
 매체사 코드 변경 없이 올릴 수 있다. 공개 API 와 웹에서 쓰는 `window.OracleXBridge` 함수는 같다. Flutter 3.41.7 에서 검증했다.
 
 ### Added
-- AI 코딩 도구(Claude Code·Codex 등)용 연동 규칙 skill 을 추가했다(`skills/oraclex-dart-integration`). 설치 방법은 README 14장.
+- AI 코딩 도구(Claude Code·Codex 등)용 연동 규칙 skill 을 추가했다(`skills/oraclex-dart-integration`). 설치 방법은 README 13장.
 
 ### Changed
 - 외부 링크·앱 실행 처리와 웹 브릿지 메시지 처리를 개선했다. 웹에서 `window.OracleXBridge.*` 를 부르는 방식은 같다. 딥링크·마켓·전화 링크는 그대로 열린다.

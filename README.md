@@ -6,7 +6,7 @@ OracleX 오퍼월을 Flutter 앱에 연동하는 SDK 다. 네이티브 OracleX S
 
 ## 빠른 시작
 
-[2장](#2-패키지-추가)대로 패키지를 추가한 뒤 아래처럼 쓴다. 기본은 테스트 서버(`staging`) 접속이다. 주석 처리한 값은 필요할 때 켠다.
+[2장](#2-패키지-추가)대로 패키지를 추가한 뒤 아래처럼 쓴다. 기본은 테스트 서버(`staging`) 접속이다. 선택 값의 의미는 [API 명세](docs/api-reference.md)에 있다.
 
 ```dart
 import 'package:flutter/material.dart';
@@ -22,28 +22,15 @@ Future<void> setUpOracleX(String userId) async {
     config: OracleXConfig(
       channelUuid: 'YOUR_STAGING_CHANNEL_UUID', // 필수. OracleX 발급 매체 식별자 (env 에 맞는 값)
       channelUserId: userId,                    // 필수. 매체사 유저 식별자 (최대 128자)
-      // OracleXEnv.production: 상용 (생략 시 기본값)
-      // OracleXEnv.staging: 테스트
-      // OracleXEnv.direct: OracleX 가 안내한 경우에만 (customURL 과 함께)
-      env: OracleXEnv.staging,
-      // adid: advertisingId,  // 앱이 직접 얻은 광고 ID. 넣으면 SDK 수집값보다 우선
-      // customURL: '<OracleX 가 안내한 테스트 URL>', // env: OracleXEnv.direct 일 때만 사용
-      // options: const OracleXOptions(
-      //   debug: true,                  // SDK 로그 출력 (기본 false)
-      //   skipAutoAdidCollection: true, // 광고 ID 자동 수집 안 함 (기본 false)
-      // ),
+      env: OracleXEnv.staging,                  // production(상용, 기본값) / staging(테스트) / direct
+      // 선택 값: adid, customURL, options(debug, skipAutoAdidCollection) → API 명세 2·3장
     ),
   );
 }
 
 // 유저가 오퍼월 버튼을 눌렀을 때
 void onOfferwallButtonPressed(BuildContext context) {
-  OracleX.openOfferwall(
-    context,
-    // campaignId: 123,        // 특정 캠페인 화면으로 바로 열기
-    // initTab: 'PARTICIPATE', // 처음 보여줄 탭 ('PARTICIPATE', 'SHOPPING')
-    // initCategory: 'CLICK',  // 처음 보여줄 카테고리 (허용값은 API 명세)
-  );
+  OracleX.openOfferwall(context); // 선택 값: campaignId, initTab, initCategory → API 명세
 }
 
 // 로그아웃·유저 전환 시. 다시 쓰려면 setUpOracleX 를 다시 호출한다.
@@ -423,65 +410,7 @@ OracleX.setErrorListener((error) {
 | ADID 가 zeros | 권한/동의 없음, `skipAutoAdidCollection`, `config.adid` 미전달, `initialize` 직후 바로 open (수집 전), `main()` 에서 `WidgetsFlutterBinding.ensureInitialized()` 없이 호출. iOS 에서 ATT 를 오퍼월을 연 뒤에 승인했다면 다음 열기부터 반영 |
 | 재로그인 후 에러가 리스너로 오지 않음 | `reset()` 이 리스너를 지운다. `initialize` 전에 다시 등록 |
 
-## 13. 권장 통합 코드
-
-```dart
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:oraclex_dart/oraclex_dart.dart';
-
-class OracleXService {
-  OracleXService._();
-
-  // env 와 channelUuid 는 짝이다. 같은 곳에서 함께 넣어 섞이지 않게 한다 (8장).
-  // 예: --dart-define=ORACLEX_ENV=staging --dart-define=ORACLEX_CHANNEL_UUID=<staging 용 값>
-  static const _env = String.fromEnvironment('ORACLEX_ENV') == 'staging'
-      ? OracleXEnv.staging
-      : OracleXEnv.production;
-  static const _channelUuid = String.fromEnvironment('ORACLEX_CHANNEL_UUID');
-
-  static Future<void> initializeForUser(String userId) async {
-    // initialize 보다 먼저 등록한다. reset() 뒤에도 이 함수로 다시 등록된다.
-    OracleX.setErrorListener((error) {
-      debugPrint('OracleX ${error.code}: ${error.message}');
-    });
-
-    await OracleX.initialize(
-      config: OracleXConfig(
-        channelUuid: _channelUuid,
-        channelUserId: userId,
-        env: _env,
-        options: const OracleXOptions(
-          debug: !kReleaseMode,
-          // 광고 ID 를 쓰지 않는 정책일 때만 true (9.2 참고)
-          skipAutoAdidCollection: false,
-        ),
-      ),
-    );
-  }
-
-  static Future<void> open(BuildContext context) {
-    return OracleX.openOfferwall(context);
-  }
-
-  static void reset() {
-    OracleX.reset();
-  }
-}
-```
-
-앱에서:
-
-```dart
-await OracleXService.initializeForUser(currentUser.id);
-
-FilledButton(
-  onPressed: () => OracleXService.open(context),
-  child: const Text('오퍼월 열기'),
-)
-```
-
-## 14. AI 코딩 도구용 skill
+## 13. AI 코딩 도구용 skill
 
 Claude Code·Codex 같은 AI 코딩 도구로 연동한다면, SDK 에 들어 있는 연동 규칙 skill(`skills/oraclex-dart-integration`)을 앱 프로젝트에 설치해 둔다. AI 도구가 리스너 등록 순서, `reset()` 재초기화, `env`·`channelUuid` 짝 같은 규칙을 지키며 코드를 쓴다.
 
@@ -496,7 +425,7 @@ dart pub global run skills get -p oraclex_dart --agent codex    # Codex 등 → 
 
 SDK 버전을 올린 뒤에는 같은 명령을 다시 실행해 skill 을 갱신한다.
 
-## 15. 수집·전송 데이터
+## 14. 수집·전송 데이터
 
 스토어 개인정보 항목(App Store 개인정보 라벨, Google Play 데이터 보안)을 작성할 때 참고한다.
 
@@ -507,10 +436,10 @@ SDK 버전을 올린 뒤에는 같은 명령을 다시 실행해 skill 을 갱�
 
 오류 리포트는 자동으로 전송되며 끄는 옵션은 없다. 오류 리포트에는 `channelUserId`·광고 ID 항목이 없다.
 
-## 16. 변경 이력
+## 15. 변경 이력
 
 [CHANGELOG.md](CHANGELOG.md)
 
-## 17. 문의
+## 16. 문의
 
 SDK 연동이나 `channelUuid` 발급은 OracleX 담당자에게 문의한다.
